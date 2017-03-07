@@ -28,3 +28,6 @@ Restart PHPStorm, open Preference section.
 Select Languages and Frameworks > PHP.  
 Click `...` for CLI Interpreter.  
 Click Add and select PHP.  
+
+## Debug a PHP script
+On a PHP Script - Select Run > Debug and select the script to debug it.
