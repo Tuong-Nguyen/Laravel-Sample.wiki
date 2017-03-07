@@ -11,6 +11,7 @@ Install xDebug
 Specify php.ini with command
 `php --ini`
 Edit php.ini file and add following section
+
 > [xdebug]
 > ; xdebug location 
 > zend_extension="/usr/local/Cellar/php71-xdebug/2.5.1/xdebug.so"
@@ -21,6 +22,7 @@ Edit php.ini file and add following section
 > xdebug.profiler_enable=1
 > xdebug.profiler_output_dir="/usr/local/Cellar/tmp"
 > xdebug.idekey=PHPSTORM
+
 ## Configure XDebug on PHPStorm
 Restart PHPStorm, open Preference section
 Select Languages and Frameworks > PHP
