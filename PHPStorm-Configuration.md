@@ -24,7 +24,7 @@ Edit php.ini file and add following section
 > xdebug.idekey=PHPSTORM
 
 ## Configure XDebug on PHPStorm
-Restart PHPStorm, open Preference section
-Select Languages and Frameworks > PHP
+Restart PHPStorm, open Preference section.
+Select Languages and Frameworks > PHP.
 Click `...` for CLI Interpreter.
 Click Add and select PHP.
