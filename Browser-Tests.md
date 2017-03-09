@@ -1,4 +1,4 @@
-**# laravel/dusk**
+## Setup **laravel/dusk**
 
 ### Install
 `composer require laravel/dusk`
