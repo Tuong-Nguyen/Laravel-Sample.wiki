@@ -1,1 +1,3 @@
 This page contains information about testing with Laravel
+
+[Browser Tests](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Browser-Tests)
