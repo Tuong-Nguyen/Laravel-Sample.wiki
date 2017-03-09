@@ -1,0 +1,1 @@
+This page contains information about testing with Laravel
