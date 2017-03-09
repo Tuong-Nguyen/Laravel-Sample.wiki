@@ -3,21 +3,23 @@
 ### Install
 `composer require laravel/dusk`
 
-### Register Laravel\Dusk\DuskServiceProvider
-In AppServiceProvider class, update register function:  
+### Register DuskServiceProvider
+In AppServiceProvider class, import class:  
 
-`use Laravel\Dusk\DuskServiceProvider;`
+`use Laravel\Dusk\DuskServiceProvider;`  
 
-`/**`
- `* Register any application services.`
- `*`
- `* @return void`
- `*/`
-`public function register()`
-`{`
-    `if ($this->app->environment('local', 'testing')) {`
-        `$this->app->register(DuskServiceProvider::class);`
-    `}`
+Update register function:  
+
+`/**`  
+ `* Register any application services.`  
+ `*`  
+ `* @return void`  
+ `*/`  
+`public function register()`  
+`{`  
+    `if ($this->app->environment('local', 'testing')) {`  
+        `$this->app->register(DuskServiceProvider::class);`  
+    `}`  
 `}`  
 
 ### Install dusk into Web App
