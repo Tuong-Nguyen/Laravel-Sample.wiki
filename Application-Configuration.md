@@ -13,21 +13,21 @@ Second argument: default value if the setting is not defined.
 
 _Special for APP_ENV  _
   
-    `# Get value from App facade:`  
-    `$environment = App::environment()`  
+    // Get value from App facade:  
+    $environment = App::environment()    
     
-    `# Check value (true if it is 'local' or 'staging'`  
-    `App:environment('local', 'staging')`
+    // Check value (true if it is 'local' or 'staging'    
+    App:environment('local', 'staging')  
 
 ## Configuration
 They are defined in files in Configuration folder; such as: app.config, database.config
 
 ### Accessing values
 
-    ```
+
     // Get value of timezone from app.config file
     $value = config('app.timezone')
 
     // Set value
     config(['app.timezone' => 'American/Chicago']);
-    ```
+
