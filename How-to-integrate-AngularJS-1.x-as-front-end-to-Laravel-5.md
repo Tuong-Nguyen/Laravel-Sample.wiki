@@ -115,3 +115,108 @@ Route::post('/api/v1/user', 'UserController@store');
 Route::post('/api/v1/user/{id}', 'UserController@update');
 Route::delete('/api/v1/user/{id}', 'UserController@destroy');
 ```
+
+# AngularJS Frontend Application
+## AngularJS Application structure
+* `app` – contains all AngularJS related JavaScript files
+* `app/controllers` – contains all AngularJS controllers
+* `app/lib` – this directory will contain all AngularJS core files. You can also load AngularJS from a CDN network.
+* `css` – contains all CSS files
+* `js` – contains all regular JavaScript files for our UI.
+
+![AngularJS application Structure](https://github.com/Tuong-Nguyen/Laravel-Sample/blob/master/wiki/AngularJS_Application_Structure.JPG)
+
+### AngularJS library
+Download `angular.min.js`, `angular-animate.min.js`, `angular-route.min.js` from https://code.angularjs.org/1.6.2/ and save to `/public/app/lib/angular`
+
+### app.js
+Add the following code to `/public/app/lib/app.js` to define angular `app` module
+
+```javascript
+var app = angular.module('app', [], function($interpolateProvider) {
+        $interpolateProvider.startSymbol('<%');
+        $interpolateProvider.endSymbol('%>');
+    }).constant('API_URL', '/api/v1/');
+```
+> **Note: use `$interpolateProvider` to change angular tags to resolve AngularJS and Blade conflict (both of them use double curly brackets `{{ variable }}`)**
+
+### users.js AngularJS controller
+This controller will be responsible for interacting with our API.
+Update the file `/public/app/controllers/users.js`
+
+```javascript
+app.controller('userController', function($scope, $http, API_URL) {
+    //retrieve employees listing from API
+    $http.get(API_URL + "user")
+        .then(function(response) {
+            $scope.users = response.data;
+        });
+
+    //show modal form
+    $scope.toggle = function(modalstate, id) {
+        $scope.modalstate = modalstate;
+
+        switch (modalstate) {
+            case 'add':
+                $scope.form_title = "Add New User";
+                break;
+            case 'edit':
+                $scope.form_title = "User Detail";
+                $scope.id = id;
+                $http.get(API_URL + 'user/' + id)
+                    .then(function(response) {
+                        console.log(response.data[0]);
+                        $scope.user = response.data[0];
+                    });
+                break;
+            default:
+                break;
+        }
+        console.log(id);
+        $('#myModal').modal('show');
+    }
+
+    //save new record / update existing record
+    $scope.save = function(modalstate, id) {
+        var url = API_URL + "user";
+
+        //append employee id to the URL if the form is in edit mode
+        if (modalstate === 'edit'){
+            url += "/" + id;
+        }
+
+        $http({
+            method: 'POST',
+            url: url,
+            data: $.param($scope.user),
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+        }).then(function(response) {
+            console.log(response);
+            location.reload();
+        }, function(response) {
+            console.log(response);
+            alert('This is embarassing. An error has occured. Please check the log for details');
+        });
+    }
+
+    //delete record
+    $scope.confirmDelete = function(id) {
+        var isConfirmDelete = confirm('Are you sure you want this record?');
+        if (isConfirmDelete) {
+            $http({
+                method: 'DELETE',
+                url: API_URL + 'user/' + id
+            }).
+            then(function(data) {
+                console.log(data);
+                location.reload();
+            }, function(data) {
+                console.log(data);
+                alert('Unable to delete');
+            });
+        } else {
+            return false;
+        }
+    }
+});
+```
