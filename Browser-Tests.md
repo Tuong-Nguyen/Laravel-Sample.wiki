@@ -48,7 +48,7 @@ _Note:_ for Homestead we need to start the XVFB for running Chrome
     sudo apt-get -y install xvfb gtk2-engines-pixbuf
     
     # fonts for the browser
-    sudo apt-get -y install xfonts-cyrillic xfonts-100dpi xfonts-75dpi xfonts-base xfonts-scalable
+    sudo apt-get -y install xfonts-cyrillic xfonts-100dpi xfonts-75dpi xfonts-base xfonts-scalable  
     
     # support for screenshot capturing
     sudo apt-get -y install imagemagick x11-apps
