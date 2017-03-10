@@ -4,7 +4,10 @@
 
 ## Dusk environment
 Create .env.dusk.{environment} with correct settings for running tests.
-Dusk will replace .env with this file when it runs then it rolls back the .evn
+Dusk will replace .env with this file when it runs then it rolls back the .env
+
+_Note_: Run Dusk with explicit environment
+`php artisan dusk --env=local`
 
 # Add a Test
 
