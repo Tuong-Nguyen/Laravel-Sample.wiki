@@ -35,20 +35,20 @@ _Note:_ for Homestead we need to start the XVFB for running Chrome
 
 # Setup Chrome browser on Homestead
 
-    `# makes sure all your repos are up to date`
-    `sudo apt-get update`
+    # makes sure all your repos are up to date
+    sudo apt-get update
     
-    `# chrome dependencies I think`
-    `sudo apt-get -y install libxpm4 libxrender1 libgtk2.0-0 libnss3 libgconf-2-4`
+    # chrome dependencies
+    sudo apt-get -y install libxpm4 libxrender1 libgtk2.0-0 libnss3 libgconf-2-4
     
-    `# chromium is what I had success with on Codeship, so seemed a good option`
-    `sudo apt-get install chromium-browser`
+    # chromium is what I had success with on Codeship, so seemed a good option
+    sudo apt-get install chromium-browser
     
-    `# XVFB for headless applications`
-    `sudo apt-get -y install xvfb gtk2-engines-pixbuf`
+    # XVFB for headless applications
+    sudo apt-get -y install xvfb gtk2-engines-pixbuf
     
-    `# fonts for the browser`
-    `sudo apt-get -y install xfonts-cyrillic xfonts-100dpi xfonts-75dpi xfonts-base xfonts-scalable`
+    # fonts for the browser
+    sudo apt-get -y install xfonts-cyrillic xfonts-100dpi xfonts-75dpi xfonts-base xfonts-scalable
     
-    `# support for screenshot capturing`
-    `sudo apt-get -y install imagemagick x11-apps`
+    # support for screenshot capturing
+    sudo apt-get -y install imagemagick x11-apps
