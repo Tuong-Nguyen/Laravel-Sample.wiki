@@ -30,7 +30,14 @@ class StackTest extends TestCase
 [PHPUnit Assertions](https://phpunit.de/manual/current/en/appendixes.assertions.html)
 
 # Run test
+Run tests in a folder
+
+`phpunit tests\unit`
 
 Run tests in a TestClass
 
-`phpunit tests testclass`
+`phpunit tests\unit\testclass`
+
+Run a specific test case
+
+`phpunit --filter testcasename`
