@@ -1,7 +1,7 @@
 * There are a `Document` table with 2 fields: `title` and `body`
 * Create `Document` model with migration option
 ```
-php artisan make:model Document **-m**
+php artisan make:model Document -m
 ```
 * Update `/database/factories/ModelFactory.php`
 ```php
