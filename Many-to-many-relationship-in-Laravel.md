@@ -76,6 +76,7 @@ Route::get('documents/{document}', 'DocumentsController@show');
     }
 ```
 `withTimestamps()`: pivot table to have automatically maintained created_at and updated_at timestamps
+
 `latest('pivot_updated_at')`: data is ordered descending by `updated_at` field of `pivot` table
 
 * Use `tinker` to add some adjustment
