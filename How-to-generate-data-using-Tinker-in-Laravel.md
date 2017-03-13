@@ -1,11 +1,14 @@
-* There are a `Document` table in database with 2 fields: `sentence` and `paragraph`
-* Create `Document` model
+* There are a `Document` table with 2 fields: `title` and `body`
+* Create `Document` model with migration option
+```
+php artisan make:model Document **-m**
+```
 * Update `/database/factories/ModelFactory.php`
 ```php
 $factory->define(App\Model\Document::class, function (Faker\Generator $faker) {
     return [
-        'sentence' => $faker->sentence,
-        'paragraph' => $faker->paragraph
+        'title' => $faker->sentence,
+        'body' => $faker->paragraph
     ];
 });
 ```
