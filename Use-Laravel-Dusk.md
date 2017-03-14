@@ -66,6 +66,7 @@ $browser->dragLeft('.selector', 10);
 $browser->dragRight('.selector', 10);
 $browser->dragUp('.selector', 10);
 $browser->dragDown('.selector', 10);
+```
 
 ### Scoping Selector
 
@@ -109,7 +110,6 @@ $browser->waitForLink('Create', 1);
 $browser->waitUntil('App.dataLoaded');
 $browser->waitUntil('App.data.servers.length > 0');
 $browser->waitUntil('App.data.servers.length > 0', 1);
-
 ```
 
 ### Assertion
