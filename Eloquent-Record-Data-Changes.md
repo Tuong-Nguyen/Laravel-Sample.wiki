@@ -3,7 +3,7 @@ This is next part of [Recording adjustments](https://github.com/Tuong-Nguyen/Lar
 ***
 
 # Update Database
-Add 2 fields `before` and `after` to record the changes before and after update
+Add 2 fields `before` and `after` to record the changes before and after updating
 * Update adjustment migration file `/database/migrations/yyyy_mm_dd_hhmmyy_create_adjustments_table.php`, function `up`
 ```php
             $table->text('before');
@@ -24,7 +24,7 @@ Update `updating` event in `boot()` method
 ```
 `$document->fresh()->toJson()`: get the record's original data in json
 
-`json_encode($document->getDirty())`: get the changes after update and parse to json string, ex: If a user update document's title to 'New title', it returns `{"title":"New title"}`
+`json_encode($document->getDirty())`: get the changes after updating and parse to json string, ex: If user updates document's title to 'New title', it returns `{"title":"New title"}`
 
 * Store original data fields and the changes only
 ```php
