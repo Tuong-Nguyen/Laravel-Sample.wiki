@@ -155,3 +155,7 @@ Route::get('documents/{document}', 'DocumentsController@show');
 
 # Browse the page
 https://telkomsel.com/documents/1
+
+# Next
+Record data changes
+https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Eloquent-Record-Data-Changes
