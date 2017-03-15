@@ -41,26 +41,31 @@ class ShowProfile extends Controller
 Route::get('user/{id}', 'ShowProfile');
 ```
 ## Resource Controllers
- Using the**_ make:controller_** Artisan command to create such a controller:
 
-** php artisan make:controller PhotoController**
+ Using the _**make:controller**_ Artisan command to create such a controller:
+
+ _**php artisan make:controller PhotoController**_
 
  This command wil create a controller at app/Http/Controllers/PhotoController.php
  If we want to generate a controller with full some default functions.
 
-** php artisan make:controller PhotoController --resource**
+_**php artisan make:controller PhotoController --resource**_
 
  Register a resourceful route to the controller:
+
 ```php
  Route::resource('photo','PhotoController');
 ```
+
  Actions Handled By Resource Controller:
-  
-Verb	   URI	Action	                                        Route Name
-GET	/photos	index	                                        photos.index
-GET	/photos/create	create	                                photos.create
-POST	/photos	store	                                        photos.store
-GET	/photos/{photo}	show	                                photos.show
-GET	/photos/{photo}/edit	edit	photos.edit
-PUT/PATCH	/photos/{photo}	update	photos.update
-DELETE	/photos/{photo}	destroy	photos.destroy
+
+| Web           | URI                 | Action        | Route Name      |
+| ------------- | ------------------  | ------------- | -------------   |
+| GET           | /photos             | index         | photos.index    |
+| GET           | /photos/create      | create        | photos.create   |
+| POST          | /photos             | store         | photos.store    |
+| GET           | /photos/{photo}     | show          | photos.show     |
+| GET           | /photos/{photo}/edit| edit          | photos.edit     |
+| PUT/PATCH     | /photos/{photos}    | update        | photos.update   |
+| DELETE        | /photos/{photo}     | destroy       | photos.destroy  |   
+     
