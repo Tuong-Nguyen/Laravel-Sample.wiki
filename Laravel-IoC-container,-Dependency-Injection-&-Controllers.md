@@ -109,3 +109,11 @@ class UserController extends Controller
     }
 }
 ```
+
+***
+
+Read more 
+
+https://laravel.com/docs/4.2/ioc
+
+https://laravel.com/docs/5.4/controllers
