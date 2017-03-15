@@ -45,7 +45,6 @@ Laravel has a trait DatabaseTransactions for this purpose. Just add it to the te
 
 use DatabaseTransactions;
 
-```php
 use Tests\TestCase;
 
 class TeamTest extends TestCase
