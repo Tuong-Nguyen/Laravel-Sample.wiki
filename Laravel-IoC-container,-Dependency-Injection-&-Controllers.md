@@ -45,3 +45,67 @@ class UserController extends BaseController {
 }
 ```
 The `UserRepositoryInterface` was bound to a concrete type, the `DbUserRepository` will automatically be injected into the `UserController` when it is created.
+
+# Dependency Injection & Controllers
+There are 2 ways injection in Controller
+## Constructor Injection
+Able to **type-hint** any dependencies the controller may need in its **constructor**
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Repositories\UserRepository;
+
+class UserController extends Controller
+{
+    /**
+     * The user repository instance.
+     */
+    protected $users;
+
+    /**
+     * Create a new controller instance.
+     *
+     * @param  UserRepository  $users
+     * @return void
+     */
+    public function __construct(UserRepository $users)
+    {
+        $this->users = $users;
+    }
+}
+```
+**Note: We can type-hint any Laravel contract. It the container can resolve it, we can type-hint it**
+
+## Method Injection
+Common use-case is injecting the `Illuminate\Http\Request` instance to the controller methods
+
+Route
+```php
+Route::put('user/{id}', 'UserController@update');
+```
+
+Controller
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class UserController extends Controller
+{
+    /**
+     * Update the given user.
+     *
+     * @param  Request  $request
+     * @param  string  $id
+     * @return Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+}
+```
