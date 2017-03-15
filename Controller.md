@@ -67,5 +67,84 @@ _**php artisan make:controller PhotoController --resource**_
 | GET           | /photos/{photo}     | show          | photos.show     |
 | GET           | /photos/{photo}/edit| edit          | photos.edit     |
 | PUT/PATCH     | /photos/{photos}    | update        | photos.update   |
-| DELETE        | /photos/{photo}     | destroy       | photos.destroy  |   
-     
+| DELETE        | /photos/{photo}     | destroy       | photos.destroy  |  
+
+### Specifying The Resource Model
+ **_php artisan make:controller PhotoController --resource --model=Photo_**
+### Partial Resource Routes
+```php
+Route::resource('photo', 'PhotoController', ['only' => [
+    'index', 'show'
+]]);
+
+Route::resource('photo', 'PhotoController', ['except' => [
+    'create', 'store', 'update', 'destroy'
+]]);
+```
+### Naming Resource Routes
+ By default, all resource controller action have a route name; however, we can override these name by passing a names array with your options:
+```php
+ Route::resource('photo', 'PhotoController', ['names'=>['create' => 'photo.build'
+                 ]]);
+```     
+### Naming Resource Parameters
+```php
+ Route::resource('user', 'AdminUserController', ['parameters' => [
+    'user' => 'admin_user'
+]]);
+```
+ The example above generates the following URIs for the resource's **_show _**route:
+```php
+ /user/{admin_user}
+```
+### Supplementing Resource Controllers
+ If you need to add additional routes to a resource controller beyond the default set of resource routes, you should define those routes before your call to **_Route::resource_**; otherwise, the routes defined by the resource method may unintentionally take precedence over your supplemental routes:
+
+```php
+Route::get('photos/popular', 'PhotoController@method');
+
+Route::resource('photos', 'PhotoController');
+```
+## Method Injection
+  A common use-case for method injection is injecting the _**Illuminate\Http\Request**_ instance into your controller methods:
+ 
+Route::put('user/{id}', 'UserController@update');
+
+```php
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class UserController extends Controller
+{
+    /**
+     * Store a new user.
+     *
+     * @param  Request  $request
+     * @return Response
+     */
+    public function store(Request $request)
+    {
+        $name = $request->name;
+
+        //
+    }
+   /**
+     * Update the given user.
+     *
+     * @param  Request  $request
+     * @param  string  $id
+     * @return Response
+     */
+ public function update(Request $request, $id)
+    {
+        //
+    }
+  }
+}
+```
+## Route Caching
+
+ **_php artisan route:cache_**
+
+ **_php artisan route:clear_**
