@@ -64,7 +64,7 @@ Display the contents of the name variable like so:
 ```php
 Hello, {{ $name }}.
 ```
-## Blade & JavaScript Frameworks
+### Blade & JavaScript Frameworks
 
 Since many JavaScript frameworks also use "curly" braces to indicate a given expression should be displayed in the browser, you may use the @ symbol to inform the Blade rendering engine an expression should remain untouched.
 ```php
@@ -72,4 +72,52 @@ Since many JavaScript frameworks also use "curly" braces to indicate a given exp
 
 Hello, @{{ name }}.
 ```
-## Control Structures
+### Control Structures
+Blade also provides convenient shortcuts for common PHP control structures, such as conditional statements and loops.
+We add @ before stament key.
+```php
+@if (count($records) === 1)
+    I have one record!
+@elseif (count($records) > 1)
+    I have multiple records!
+@else
+    I don't have any records!
+@endif
+```
+#### PHP
+
+In some situations, it's useful to embed PHP code into your views. You can use the Blade @php directive to execute a block of plain PHP within your template:
+```php
+@php
+//
+@endphp
+```
+### Including Sub-Views
+
+Blade's @include directive allows you to include a Blade view from within another view.
+
+```php
+<div>
+    @include('shared.errors')
+
+    <form>
+        <!-- Form Contents -->
+    </form>
+</div>
+```
+# Route - Controller - View
+
+Route:
+```php
+   post/{id}/{name}/{age}', 'abcController@show_myView');
+```
+Controller
+```php
+    public function showView($id, $name, $age) {
+        return view('myView', compact('id','name', 'age'));
+    }
+```
+View
+```php
+ <div class="panel-heading">This is {{$id}} and {{$name}} and {{$age}}</div>
+```
