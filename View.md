@@ -105,7 +105,7 @@ Blade's @include directive allows you to include a Blade view from within anothe
     </form>
 </div>
 ```
-# Route - Controller - View
+## Route - Controller - View
 
 Route:
 ```php
