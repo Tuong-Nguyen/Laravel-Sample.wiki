@@ -47,7 +47,7 @@ class UserController extends BaseController {
 The `UserRepositoryInterface` was bound to a concrete type, the `DbUserRepository` will automatically be injected into the `UserController` when it is created.
 
 # Dependency Injection & Controllers
-There are 2 ways injection in Controller
+There are 2 injection ways in Controller
 ## Constructor Injection
 Able to **type-hint** any dependencies the controller may need in its **constructor**
 ```php
