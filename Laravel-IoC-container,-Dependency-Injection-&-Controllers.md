@@ -76,7 +76,7 @@ class UserController extends Controller
     }
 }
 ```
-**Note: We can type-hint any Laravel contract. It the container can resolve it, we can type-hint it**
+**Note: We can type-hint any Laravel contract. If the container can resolve it, we can type-hint it**
 
 ## Method Injection
 Common use-case is injecting the `Illuminate\Http\Request` instance to the controller methods
