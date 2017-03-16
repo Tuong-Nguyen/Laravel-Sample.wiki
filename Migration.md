@@ -1,9 +1,9 @@
-** Benefits
+## Benefits
 - Creating schema and data for DB using code
 - Can be managed using source control
 - Database can be evolved along with the application
 
-** Usage
+## Usage
 
 Create a migration:
 `php artisan make:migration [name] --table=[table Name]`
@@ -11,7 +11,7 @@ Create a migration:
 up method: `php artisan migrate`
 down method: `php artisan migrate:rollback`
 
-*** Example
+### Example
 A migration for creating NewsArticle table
 
 ```php
