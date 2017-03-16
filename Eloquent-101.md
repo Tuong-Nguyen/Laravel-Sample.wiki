@@ -22,9 +22,43 @@ Tinker is a command line tool for running Laravel code.
 `php artisan tinker`
 
 ### Create a record in DB
+```php
+$article = new NewsArticle;
+$article->title = 'Title';
+$article->content = 'content';
+
+$article->save();
+```
+
+### Update
+
+```php
+$article = NewsArticle::find(1);
+
+$article->title = 'New title';
+
+$article->save();
+```
 
 ### Mass field update
 
+```php
+$article = NewsArticle::create(['title' => 'Title', 'content' => 'content', 'published_date' => Carbon:now()]);
+```
+
+Fields which can be mass updated must be declared in Model
+
+```php
+class NewsArticle extends Model
+{
+    protected $fillable = ["title", 'content', 'published_date'];
+}
+```
+
 ### All records
 
-### Find a record 
+`NewsArticles::all()`
+
+### Find records with Where 
+
+NewsArticle::where('title', 'Lorem')->get();
