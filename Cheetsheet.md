@@ -1,0 +1,1 @@
+[Laravel](http://cheats.jesse-obrien.ca/)
