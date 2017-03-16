@@ -78,3 +78,9 @@ class AddExcerptColumnToNewsarticlesTable extends Migration
 
 ## Migration table
 This table is used for tracking migrations on the Database 
+
+## Installation
+
+For dropping column:
+
+`composer require Doctrine/dbal`
