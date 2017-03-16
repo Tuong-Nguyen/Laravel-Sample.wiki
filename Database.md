@@ -1,0 +1,1 @@
+[Migration](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Migration)
