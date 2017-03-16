@@ -109,9 +109,17 @@ Blade's @include directive allows you to include a Blade view from within anothe
 
 Route:
 ```php
-   post/{id}/{name}/{age}', 'abcController@show_myView');
+   post/{id}/{name}/{age}', 'userController@show_myView');
 ```
 Controller
+ with($key, $value): It's easy to pass a single variable.
+```php
+   public function showView($id) {
+        return view('myView')->with('id', $id);
+    }
+```
+ If you want to pass multiple variable, you put them into array and passing this array. It's pretty complicated. 
+ Another way,that is using compact(), you can follow example below:
 ```php
     public function showView($id, $name, $age) {
         return view('myView', compact('id','name', 'age'));
