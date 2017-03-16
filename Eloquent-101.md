@@ -7,6 +7,15 @@ An object represents a record in Database
 
 `php artisan make:model NewsArticle`
 
+```php
+class NewsArticle extends Model
+{
+    //
+}
+```
+
+Model has many methods for interacting with DB.
+
 ### Playground with Tinker
 Tinker is a command line tool for running Laravel code.
 
