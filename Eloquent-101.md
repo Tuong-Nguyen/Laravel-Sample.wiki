@@ -62,3 +62,11 @@ class NewsArticle extends Model
 ### Find records with Where 
 
 NewsArticle::where('title', 'Lorem')->get();
+
+### Update a record
+
+```php
+$article = NewsArticle::find(1);
+
+$article->update(['title' => 'New title']);
+```
