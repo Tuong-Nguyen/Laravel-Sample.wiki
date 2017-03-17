@@ -18,14 +18,14 @@ Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider::class,
 
 It can be put in `composer.json` for re-generating after updating the packages
 
-`"scripts":{`
-    `"post-update-cmd": [`
-        `"Illuminate\\Foundation\\ComposerScripts::postUpdate",`
-        `"php artisan ide-helper:generate",`
-        `"php artisan ide-helper:meta",`
-        `"php artisan optimize"`
-    `]`
-`},`
+`"scripts":{`  
+    `"post-update-cmd": [`  
+        `"Illuminate\\Foundation\\ComposerScripts::postUpdate",`  
+        `"php artisan ide-helper:generate",`  
+        `"php artisan ide-helper:meta",`  
+        `"php artisan optimize"`  
+    `]`  
+`},`  
 
 * phpDoc generation for Models in app folder
 
