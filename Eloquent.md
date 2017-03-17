@@ -117,4 +117,25 @@ $max = User::where('id_class', 1)->max('mark');
 ```
 ## Inserting & Updating Models
 ### Inserts
+```php
+class UserController extends Controller{
 
+public function store(Request $request){
+    $user = new User;
+    $user->name = $request->name;
+    $user->save();
+   }
+}
+```
+### Updates
+```php
+$user = new User;
+$user->name = "new name";
+$user->save();
+```
+_**Mass Updates**_
+```php
+Student::where('id_class', 1)
+        ->where('id_subject', 3)
+        ->update(['teacher'=>'Mr.Trump']);
+```
