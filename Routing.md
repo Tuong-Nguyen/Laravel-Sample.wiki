@@ -1,3 +1,8 @@
+# Tool
+
+* List route:
+`php artisan route:list`
+
 # The Default Route Files 
 * routes/web.php
 
