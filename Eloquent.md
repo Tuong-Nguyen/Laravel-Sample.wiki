@@ -45,7 +45,7 @@ class User extends Model
 }
 ```
 ## Database Connection
-By default, all Eloquent models will use the default database connection configured for your application. If you would like to specify a different connection for the model, use the $connection property:
+By default, all Eloquent models will use the default database connection configured for your application. If you would like to specify a different connection for the model, use the **_ $connection_** property:
 ```php
 class User extends Model
 {
@@ -58,4 +58,63 @@ class User extends Model
 }
 ```
 # Retrieving Models
+## Retrieving all records
+```php
+$users = User::all();
+foreach ($users as $user) {
+    echo $user->name;
+}
+```
+## Adding Additional Constraints
+```php
+$users = User::where('id_address', 1)
+              ->orderBy('name', 'desc')
+              ->take(2)
+              ->get()
+```
+## Chunking Results
+If you need to process thousands of Eloquent records, use the chunk command. The chunk method will retrieve a "chunk" of Eloquent models, feeding them to a given Closure for processing. Using the chunk method will conserve memory when working with large result sets:
+```php
+User::chunk(200, function ($users) {
+    foreach ($users as $user) {
+        echo user->name;
+    }
+});
+```
+## Using Cursors
+foreach (User::where('id_address', 1)->cursor() as $user) {
+    echo user->name;
+}
+# Retrieving Single Models / Aggregates
+```php
+// Retrieve a model by its primary key...
+$user = User::find(1);
+// Retrieve the first model matching the query constraints...
+$user = User::find('id_address', 1)->first;
+```
+You may also call the find method with an array of primary keys, which will return a collection of the matching records:
+```php
+$user = User::find([1,2,3]);
+```
+## Not Found Exceptions
+The**_ findOrFail_** and **_firstOrFail_** methods will retrieve the first result of the query; however, if no result is found, a **_Illuminate\Database\Eloquent\ModelNotFoundException_ **will be thrown:
+
+```php
+$user = User::findOrFail(1);
+$user = User::where('id',>, 1)->firstOrFail();
+```
+example:
+```php
+Route::get(/user/{$id}, function($id) {
+ return User::findOrFail(1);
+})
+```
+## Retrieving Aggregates
+You may also use the count, sum, max, and other aggregate methods provided by the query builder.
+```php
+$numberOfStudents = Student::where('id_class', 1)->count();
+$max = User::where('id_class', 1)->max('mark');
+```
+## Inserting & Updating Models
+### Inserts
 
