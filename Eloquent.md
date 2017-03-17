@@ -3,7 +3,7 @@ The easiest way to create a model instance is using the **_make:model_**
 ```php
 php artisan make:model User
 ```
-If you would like to generate a database migration when you generate the model, you may use the  **_--migration_** or _**-m **_ option:
+If you would like to generate a database migration when you generate the model, you may use the  **_--migration_** or _** -m **_ option:
 ```php
 php artisan make:model User --migrate
 php artisan make:model User -m
