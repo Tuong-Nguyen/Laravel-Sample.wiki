@@ -82,9 +82,11 @@ User::chunk(200, function ($users) {
 });
 ```
 ## Using Cursors
+```php
 foreach (User::where('id_address', 1)->cursor() as $user) {
     echo user->name;
 }
+```
 # Retrieving Single Models / Aggregates
 ```php
 // Retrieve a model by its primary key...
