@@ -27,10 +27,35 @@ class User extends Model
 Eloquent will also assume that each table has a primary key column named **_id_**. You may define a  $primaryKey property to override this convention.
  Eloquent assumes that the primary key is an incrementing integer value, which means that by default the primary key will be cast to an int automatically. If you wish to use a non-incrementing or a non-numeric primary key you must set the public **_$incrementing_** property on your model to **_false_**.
 ```php
-class Class extends Model
+class User extends Model
 {
-    protected $primaryKey = 'id_class';
+    protected $primaryKey = 'User_id';
     public $incrementing = false;
 }
 ```
+## Timestamps
+By default, Eloquent expects created_at and updated_at columns to exist on your tables.
+
+If you do not wish to have these columns automatically managed by Eloquent, set the $timestamps property on your model to false:
+```php
+class User extends Model
+{
+ 
+    public $timestamps = false;
+}
+```
+## Database Connection
+By default, all Eloquent models will use the default database connection configured for your application. If you would like to specify a different connection for the model, use the $connection property:
+```php
+class User extends Model
+{
+    /**
+     * The connection name for the model.
+     *
+     * @var string
+     */
+    protected $connection = 'connection-name';
+}
+```
+# Retrieving Models
 
