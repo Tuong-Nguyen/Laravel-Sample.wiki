@@ -33,7 +33,9 @@ Some database statements do not return any value. For these types of operations,
 DB::statement('drop table users');
 ```
 # Database Transactions
-(Need more research)
+
+(Need more researching... To be continue)
+
 The transaction method on the DB facade to run a set of operations within a database transaction. If an exception is thrown within the transaction Closure, the transaction will automatically be rolled back. If the Closure executes successfully, the transaction will automatically be committed. You don't need to worry about manually rolling back or committing while using the transaction method:
 ```php
 DB::transaction(function () {
