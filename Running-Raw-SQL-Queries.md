@@ -43,9 +43,14 @@ DB::transaction(function () {
 ```
 ## Manually Using Transactions
 If you would like to begin a transaction manually and have complete control over rollbacks and commits, you may use the beginTransaction method on the DB facade:
-
+```php
 DB::beginTransaction();
+```
 You can rollback the transaction via the rollBack method:
+```php
 DB::rollBack();
+```
 Lastly, you can commit a transaction via the commit method:
+```php
 DB::commit();
+```
