@@ -15,5 +15,26 @@ class NewsArticle extends Model
 ```
 
 ## Mutator
+Set the attribute value before saving to DB.
 
-## Scope
+In the model, create a method with convention: set[fieldName]Attribute. The parameter is the value of the field.
+
+```php
+    public function setPublishedDateAttribute($date)
+    {
+        $this->attributes['published_date'] = $date;
+    }
+```
+## Query Scope
+Convention: scope[QueryName]
+
+Add more data into the query.
+
+```php
+    public function scopePublished($query)
+    {
+        return $query->where('published_date', "<=", Carbon::now());
+    }
+```
+
+With this ability, Model can be used as Repository class.
