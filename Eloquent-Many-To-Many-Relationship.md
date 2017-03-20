@@ -2,7 +2,7 @@
 
 ## Define the relationship in Model classes: User and Document
 
-'Adjustment' table is used when defining the relationship. If we do not specify, the convention is 'entity1_entity2' - the name is in ascending order (ex: User and Document will be document_user).
+'Adjustment' table is used when defining the relationship. If we do not specify, _the convention is 'entity1_entity2' - the name is in ascending order (ex: User and Document will be document_user)._
 
 ```php
 class Document extends Model
@@ -70,7 +70,7 @@ class Adjustment extends Migration
 ```
 
 ## Add relationship between 2 entities
-attach method is used for storing the relationship between 2 entities.
+**attach** method is used for storing the relationship between 2 entities.
 
 ```php
 class Document extends Model
@@ -84,7 +84,28 @@ class Document extends Model
     }
 }
 ```
+## Test example
 
-## Example testing
+```php
+class DocumentTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    /**
+     * @test
+     */
+    public function User_is_recorded_when_he_edits_a_document()
+    {
+        $document = factory(Document::class)->create();
+        $user = factory(User::class)->create();
+
+        $document->updateByUser(['title' => 'New Title'], $user);
+
+        $this->assertEquals(1, $user->documents()->count());
+    }
+}
+```
+
+## Example
 
 [Full Example with UI](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Many-to-many-relationship-in-Laravel)
