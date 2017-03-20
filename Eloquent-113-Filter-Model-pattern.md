@@ -112,4 +112,4 @@ class LessonsController extends Controller
 ```
 
 # Conclusion
-Applying Filter Model pattern helps us build a data list page with filtering or searching easier. All things we need to do is define the rules.
+Applying Filter Model pattern helps us build a data list page with filtering or searching easier. All things we need to do is define the rules :cake:.
