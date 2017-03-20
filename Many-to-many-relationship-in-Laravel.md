@@ -47,7 +47,7 @@ php artisan make:model User -m
 ```
 
 * Generate data for User and Document  
-[Generate data](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/How-to-generate-data-using-Tinker-in-Laravel)
+[Generate data using Tinker](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/How-to-generate-data-using-Tinker-in-Laravel)
 
 
 * Create DocumentsController
