@@ -10,6 +10,10 @@ Add service provider to `providers` array in `config/app.php`
 Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider::class,
 ```
 
+Load database information
+
+`composer require doctrine/dbal`
+
 ## Usage
 
 * phpDoc generation for Laravel Facades
