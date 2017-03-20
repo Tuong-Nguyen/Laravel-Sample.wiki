@@ -4,6 +4,11 @@
  Create a PHP file and replace extension by **_.blade.php_**
 
  Example: home.blade.php
+
+# HTML Builder
+
+[HTML Builder](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/View-with-HTML-Builder)
+
 ## Blade Template
 ### Defining A Layout
 
