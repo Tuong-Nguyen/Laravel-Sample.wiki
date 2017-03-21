@@ -28,5 +28,6 @@ composer require laracasts/testdummy --dev
 
 * Create migration with schema
 ```php
-php artisan make:migration:schema create_posts_table --schema="user_id:integer:foreign, title:string, body: text"
+php artisan make:migration:schema create_posts_table --schema="user_id:integer:unsigned:foreign, title:string, body: text"
 ```
+** Note: Because of auto increment primary key is always `integer unsigned`, the foreign key must has the same type. If not, the foreign key constraint cannot be created. **
