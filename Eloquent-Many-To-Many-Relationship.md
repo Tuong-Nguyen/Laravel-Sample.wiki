@@ -70,7 +70,7 @@ class Adjustment extends Migration
 ```
 
 ## Add relationship between 2 entities
-**attach** method is used for storing the relationship between 2 entities.
+**attach** method is used for adding the relationship between 2 entities.
 
 ```php
 class Document extends Model
@@ -84,6 +84,22 @@ class Document extends Model
     }
 }
 ```
+
+**sync** method is used for setting the relationship between 2 entities: remove what are not in the listed and add what are in the list.
+
+```php
+class Document extends Model
+{
+    function updateByUser(array $info, User $user)
+    {
+        $this->update($info);
+
+        // save relationship
+        $this->users()->sync($user);
+    }
+}
+```
+
 ## Test example
 
 ```php
