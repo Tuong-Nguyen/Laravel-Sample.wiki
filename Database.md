@@ -5,3 +5,4 @@
 [Eloquent](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Eloquent)  
 [Eloquent 101](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Eloquent-101)  
 [Eloquent - Date - Mutator - Scope](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Eloquent-102---Model-Date---Mutator----Scope)
+[Eloquent - Many to Many relationship](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Eloquent-Many-To-Many-Relationship)
