@@ -2,7 +2,7 @@
 
 Use `laracasts/generators` and `laracasts/testdummy` to prepare table schema and data for an application. It's demonstrated by a sample of `post` created by a `user`
 
-# Install generators
+# Installing
 
 * Create new project
 ```php
