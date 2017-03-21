@@ -5,7 +5,7 @@
 
 # `composer.json` reference
 
-```json
+```javascript
 {
     "name": "laravel/laravel",
     "description": "The Laravel Framework.",
