@@ -10,54 +10,7 @@
 [HTML Builder](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/View-with-HTML-Builder)
 
 ## Blade Template
-### Defining A Layout
-
-Two of the primary benefits of using Blade are _template inheritance and sections_.
-```php
-<html>
-    <head>
-        <title>App Name - @yield('title')</title>
-    </head>
-    <body>
-        @section('sidebar')
-            This is the master sidebar.
-        @show
-
-        <div class="container">
-            @yield('content')
-        </div>
-    </body>
-</html>
-```
-The @section directive, as the name implies, defines a section of content, while the @yield directive is used to display the contents of a given section.
-
-### Extending A Layout
-
-When defining a child view, use the Blade **@extends **directive to specify which layout the child view should **"inherit"**. Views which extend a Blade layout may inject content into the layout's sections using** @section.**
-
-```php
-@extends('layouts.app')
-
-@section('title', 'Page Title')
-
-@section('sidebar')
-    @parent
-
-    <p>This is appended to the master sidebar.</p>
-@endsection
-
-@section('content')
-    <p>This is my body content.</p>
-@endsection
-```
-Blade views may be returned from routes using the global view helper:
-
-```php
-Route::get('blade', function () {
-    return view('child');
-});
-```
-## Displaying Data
+### Displaying Data
 
 You may display data passed to your Blade views by wrapping the variable in curly braces.
 ```php
@@ -97,7 +50,57 @@ In some situations, it's useful to embed PHP code into your views. You can use t
 //
 @endphp
 ```
-### Including Sub-Views
+## Common views
+### Layout
+#### Defining A Layout
+
+Two of the primary benefits of using Blade are _template inheritance and sections_.
+```php
+<html>
+    <head>
+        <title>App Name - @yield('title')</title>
+    </head>
+    <body>
+        @section('sidebar')
+            This is the master sidebar.
+        @show
+
+        <div class="container">
+            @yield('content')
+        </div>
+    </body>
+</html>
+```
+The @section directive, as the name implies, defines a section of content, while the @yield directive is used to display the contents of a given section.
+
+#### Extending A Layout
+
+When defining a child view, use the Blade **@extends **directive to specify which layout the child view should **"inherit"**. Views which extend a Blade layout may inject content into the layout's sections using** @section.**
+
+```php
+@extends('layouts.app')
+
+@section('title', 'Page Title')
+
+@section('sidebar')
+    @parent
+
+    <p>This is appended to the master sidebar.</p>
+@endsection
+
+@section('content')
+    <p>This is my body content.</p>
+@endsection
+```
+Blade views may be returned from routes using the global view helper:
+
+```php
+Route::get('blade', function () {
+    return view('child');
+});
+```
+
+### Including Sub-Views (Partial view)
 
 Blade's @include directive allows you to include a Blade view from within another view.
 
