@@ -161,8 +161,8 @@ $deletedRows = App\User::where('id', 1)->delete();
 ```
 ### Soft Deleting
 
-In addition to actually removing records from your DB, Eloquent can also "soft delete" models. When models are soft deleted, they are not removed from your DB. Instead, a _delete_at_ attribute is set on the model and inserted into DB. 
-If a model has a non-null delete_at value, the model has been soft deleted.
+In addition to actually removing records from your DB, Eloquent can also _**soft delete **_models. When models are soft deleted, they are not removed from your DB. Instead, a **_delete_at_** attribute is set on the model and inserted into DB. 
+If a model has a non-null **_delete_at_** value, the model has been soft deleted.
 
 ```php
 class User extends Model
@@ -177,7 +177,7 @@ class User extends Model
     protected $dates = ['deleted_at'];
 }
 ```
- Add the delete_at column to your DB table. The Laravel schema builder contains a helper method to create this column:
+ Add the **_delete_at _**column to your DB table. The Laravel schema builder contains a helper method to create this column:
 ```php
 Schema::table('users', function ($table) {
     $table->softDeletes();
