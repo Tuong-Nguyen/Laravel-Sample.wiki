@@ -1,3 +1,5 @@
+*ModelFactory* can be used for generating data in DB.
+
 * There are a `Document` table with 2 fields: `title` and `body`
 * Create `Document` model with migration option
 ```
