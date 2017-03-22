@@ -119,6 +119,12 @@ class UserController extends Controller
 
 ## Bootstrap location - Where to put Binding code
 
+ServiceProvider class is the good place for setting up binding code.
+
+* Create a ServiceProvider class
+* Add binding code in register method of this class
+* Register this class in bootstrap/app.php
+
 ***
 
 Read more 
