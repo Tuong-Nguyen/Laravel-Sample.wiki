@@ -1,4 +1,11 @@
 # IoC Container - Inversion of Control
+A container allow us to set up dependencies between classes and avoiding hard-coded them.
+
+The pattern when using IoC Container is:
+* Register - Set up the dependencies (ex: Interface - Class, singleton, ...) 
+* Resolve - Get the instance from container
+* Remove - Remove the instance
+
 ## Resolve dependencies
 ### Via Closure callbacks
 1. Binding a `Type` to the `Container`
@@ -28,7 +35,7 @@ $fooBar = App::make('FooBar');
 ```
 **Note that even though we did not register the `FooBar` class in the container, the container will still be able to resolve the class, even injecting the `Baz` dependency automatically! PHP's Reflection did it.**
 
-## Binding an Interface to an Implementation
+## Binding (Register) an Interface to an Implementation
 In some cases, a class may depend on an **interface implementation**, not a "concrete type".
 * Inform the container which **interface implementation** to inject
 ```php
@@ -109,6 +116,8 @@ class UserController extends Controller
     }
 }
 ```
+
+## Bootstrap location - Where to put Binding code
 
 ***
 
