@@ -125,6 +125,46 @@ ServiceProvider class is the good place for setting up binding code.
 * Add binding code in register method of this class
 * Register this class in bootstrap/app.php
 
+### Special register
+*Singleton: the single instance will be returned for next resolving calls
+
+```php
+App::singleton('foo', function()
+{
+    return new FooBar;
+});
+```
+
+*instance: set the instance and it will be returned by the container for next resolving calls
+
+```php
+$api = new HelpSpot\API(new HttpClient);
+
+$this->app->instance('HelpSpot\Api', $api);
+```
+
+*Contextual binding: add condition for returning the correct implementation
+
+```php
+use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\PhotoController;
+use App\Http\Controllers\VideoController;
+use Illuminate\Contracts\Filesystem\Filesystem;
+
+$this->app->when(PhotoController::class)
+          ->needs(Filesystem::class)
+          ->give(function () {
+              return Storage::disk('local');
+          });
+
+$this->app->when(VideoController::class)
+          ->needs(Filesystem::class)
+          ->give(function () {
+              return Storage::disk('s3');
+          });
+```
+
+
 ***
 
 Read more 
