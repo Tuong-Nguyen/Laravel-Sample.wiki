@@ -84,3 +84,8 @@ Action:
 * In the Network section of the virtual machine, set "Connect" for NAT network
 * Start the virtual machine
 * Try "vagrant up" again.
+
+#### "Vagrant up" error with invalid tab characters
+Root cause: the homestead.yaml file contains tab characters which is invalid.
+Solution:
+* Replace tab characters with spaces.
