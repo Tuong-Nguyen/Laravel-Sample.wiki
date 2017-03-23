@@ -89,3 +89,8 @@ Action:
 Root cause: the homestead.yaml file contains tab characters which is invalid.
 Solution:
 * Replace tab characters with spaces.
+
+#### "nmp install" fails on Windows 10
+Root cause: symbolic link cannot be created on Windows OS
+Solution:
+* Run "vagrant up" in cmd which is launched with "Administration" priviledge
