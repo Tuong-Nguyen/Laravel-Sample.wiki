@@ -84,6 +84,20 @@ class Tag extends Model
         return $this->morphedByMany('App\Video', 'taggable');
     }
 ```
+## Retrieving The Relationship
+
+```php
+$post = App\Post::find(1);
+
+foreach ($post->tags as $tag) {
+    //
+}
+$tag = App\Tag::find(1);
+
+foreach ($tag->videos as $video) {
+    //
+}
+```
 
 
 
