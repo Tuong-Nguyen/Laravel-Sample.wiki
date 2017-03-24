@@ -1,4 +1,4 @@
-# Table Structure
+![Polymorphic_Relationship_One_To_Many](https://github.com/Tuong-Nguyen/Laravel-Sample/blob/master/wiki/Pholymorphic_Relationship_One_To_Many.png)# Table Structure
  Polymorphic relations allow a model to belong to more than one other model on a single association.
  For example: Imagine users of your application can "comment" both posts and videos. 
 posts.
