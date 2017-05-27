@@ -20,7 +20,7 @@ On browser, configure the plugin by setting "IDE key" to "PhpStorm"
     * File > Settings (Ctrl + Alt + S) - Languages & Frameworks > PHP > Click on `...` of CLI Interpreter
     * Add a remote PHP Interpreter to Homestead server.
 
-![](https://github.com/thaoln87/food-nutritions/blob/food_creation_view/wiki_images/PHPStorm%20-%20Add%20Remote%20vagrant%20PHP%20Interpreter.png)  
+![Add remote PHP Interpreter](https://github.com/thaoln87/food-nutritions/blob/food_creation_view/wiki_images/PHPStorm%20-%20Add%20Remote%20vagrant%20PHP%20Interpreter.png)  
 
 ## Setup for `artisan serve` 
 Homestead uses NGINX web server to run Laravel project (/home/vagrant/Code/food-nutritions/**public**). This is deployed version and cannot be used for debugging.  
