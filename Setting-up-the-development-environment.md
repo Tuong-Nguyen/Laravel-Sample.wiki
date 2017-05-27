@@ -4,8 +4,23 @@ We can use it for running a Laravel web application.
 
 [Setup PHP development environments with Laravel homestead using Virtualbox provider](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/Setup-PHP-development-environments-with-Laravel-homestead-using-Virtualbox-provider)
 
-## PHPStrom IDE
+## PHPStorm IDE
 
-## Setup environment for a GitHub project
+PHPStorm IDE is very good for developing PHP application.
 
-composer install
+[PHPStorm Intellisense for Laravel libraries](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/PHPStorm-IDE-Helper)  
+[Debug Laravel application on Homestead using PHPStorm](https://github.com/Tuong-Nguyen/Laravel-Sample/wiki/PhpStorm---Debug-Homestead)  
+
+
+## Setup environment for a Laravel project on GitHub
+GitHub is a GIT repository. Here are steps to set up development environment for a Laravel project on GitHub:  
+* In Homestead share folder "Code", clone the project from GitHub.  
+* In Homestead.yaml, add a site map for the new web application and point to correct project folder
+```yaml
+sites:
+    - map: food-nutritions.app
+      to: /home/vagrant/Code/food-nutritions/public
+```
+* Run `vagrant reload` for reloading the new configuration
+* ssh to Homestead and move to the project folder
+* Run `composer install` to install libraries.
