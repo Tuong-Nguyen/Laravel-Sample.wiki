@@ -22,5 +22,7 @@ sites:
       to: /home/vagrant/Code/food-nutritions/public
 ```
 * Run `vagrant provision` for applying the new configuration
+* Copy app/.env.example to app/.env 
 * ssh to Homestead and move to the project folder
 * Run `composer install` to install libraries.
+* Check the web application by running: `http://[homestead's IP]`
